@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Registration Successful";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3 text-center">
+        <div class="alert alert-success" role="alert">
+            <h4 class="alert-heading">Success!</h4>
+            <p>@ViewBag.Message</p>
+            <hr>
+            <p class="mb-0">User ID: @ViewBag.UserId</p>
+        </div>
+        
+        <div class="mt-4">
+            <a asp-action="Register" asp-controller="User" class="btn btn-primary">Register Another User</a>
+            <a asp-action="List" asp-controller="User" class="btn btn-secondary">View All Users</a>
+        </div>
+    </div>
+</div>

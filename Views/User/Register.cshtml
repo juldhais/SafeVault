@@ -1,0 +1,43 @@
+@model SafeVault.Models.UserRegistrationModel
+
+@{
+    ViewData["Title"] = "User Registration";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2>@ViewData["Title"]</h2>
+        <hr />
+        
+        <form asp-action="Submit" asp-controller="User" method="post">
+            @Html.AntiForgeryToken()
+            
+            <div class="form-group mb-3">
+                <label asp-for="Username" class="form-label"></label>
+                <input asp-for="Username" class="form-control" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+                <small class="form-text text-muted">
+                    Username must be 3-100 characters and contain only letters, numbers, hyphens, and underscores.
+                </small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" type="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <small class="form-text text-muted">
+                    Please enter a valid email address.
+                </small>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a asp-action="List" asp-controller="User" class="btn btn-secondary">View All Users</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

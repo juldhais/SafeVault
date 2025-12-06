@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to SafeVault</h1>
+    <p class="lead">A secure web application demonstrating best practices for input validation and SQL injection prevention.</p>
+    
+    <div class="mt-5">
+        <h3>Features</h3>
+        <ul class="list-unstyled">
+            <li>✓ Input Validation and Sanitization</li>
+            <li>✓ XSS Attack Prevention</li>
+            <li>✓ SQL Injection Protection</li>
+            <li>✓ Parameterized Database Queries</li>
+            <li>✓ Comprehensive Security Testing</li>
+        </ul>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Register" asp-controller="User" class="btn btn-primary btn-lg">Register New User</a>
+        <a asp-action="List" asp-controller="User" class="btn btn-secondary btn-lg">View Users</a>
+    </div>
+</div>
